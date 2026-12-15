@@ -1,0 +1,291 @@
+/* ============================================================
+   DMS — Design tokens & components
+   Màu thương hiệu, trạng thái, font, tương phản: theo BRAND.md.
+   Bố cục kiểu phần mềm doanh nghiệp: nền xám nhạt, thẻ trắng,
+   sidebar tối trên web. Mobile giữ nền sáng (dùng ngoài trời).
+   ============================================================ */
+
+:root {
+  /* BRAND.md 1.1 */
+  --brand-red: #ED2217;      /* CHỈ cho nút chính, gạch nhấn, biểu tượng chủ đạo */
+  --brand-red-hover: #D41E14;
+  --text: #222529;
+  --text-2: #5F656D;
+  --line: #D9D9D9;
+  --surface-2: #EBEBEB;
+  --surface: #FFFFFF;
+
+  /* Bổ sung cho bố cục doanh nghiệp (trung tính, không đổi bảng màu thương hiệu) */
+  --canvas: #F2F3F5;          /* nền vùng làm việc */
+  --line-soft: #E6E7EA;       /* đường kẻ trong bảng */
+  --row-alt: #FAFAFB;         /* hàng xen kẽ */
+  --row-hover: #F1F4FA;
+  --nav-bg: #1C1F23;          /* sidebar web */
+  --nav-text: #C9CDD2;        /* 10,9:1 trên nav-bg */
+  --nav-muted: #8B9199;       /* 5,6:1 trên nav-bg */
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --shadow-2: 0 4px 12px rgba(16, 24, 40, .10);
+
+  /* BRAND.md 1.2 trạng thái: chữ / nền */
+  --ok: #14632D;    --ok-bg: #E3F4E8;
+  --warn: #7A4B00;  --warn-bg: #FFF1CC;
+  --info: #1B4FA3;  --info-bg: #E2ECFB;
+  --err: #A3130B;   --err-bg: #FDE3E1;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font: 'Be Vietnam Pro', 'Mulish', system-ui, sans-serif;
+
+  /* Cỡ chữ web (BRAND.md mục 2), mobile ghi đè bên dưới */
+  --fs-title: 24px;
+  --fs-body: 14px;
+  --fs-label: 13px;
+  --fs-btn: 16px;
+  --btn-h: 44px;
+  --tap: 40px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-body: 16px;
+    --fs-label: 14px;
+    --fs-btn: 20px;
+    --btn-h: 56px;
+    --tap: 48px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-title); }
+h2 { font-size: 16px; }
+h3 { font-size: 15px; }
+p { margin: 0; }
+a { color: var(--info); }
+
+.muted { color: var(--text-2); }
+.label { font-size: var(--fs-label); color: var(--text-2); }
+.strong { font-weight: 600; }
+
+/* ── Icons (Lucide) ─────────────────────────────────────── */
+.icon { width: 18px; height: 18px; flex: none; stroke-width: 2; }
+
+/* ── Buttons ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap); padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: 600 14px/1 var(--font);
+  cursor: pointer; box-shadow: var(--shadow-1);
+}
+.btn:hover { background: var(--canvas); }
+.btn:focus-visible, .input:focus-visible, .nav-item:focus-visible, .chip:focus-visible,
+.th-sort:focus-visible, tr.clickable:focus-visible, .cust-card:focus-visible {
+  outline: 3px solid var(--info); outline-offset: 2px;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; background: var(--surface); }
+
+/* Nút chính: đỏ thương hiệu, chữ trắng đậm lớn. Mỗi màn hình tối đa 1 nút. */
+.btn-primary {
+  min-height: var(--btn-h);
+  background: var(--brand-red); border-color: var(--brand-red); color: #fff;
+  font-size: var(--fs-btn); font-weight: 700;
+}
+.btn-primary:hover { background: var(--brand-red-hover); }
+@media (max-width: 767px) { .btn-primary { width: 100%; } }
+
+.btn-ghost { border-color: transparent; background: transparent; box-shadow: none; }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-icon { width: var(--tap); padding: 0; }
+.btn-sm { min-height: 32px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+
+/* ── Panels / cards ────────────────────────────────────── */
+.panel, .card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+.card { padding: 16px; }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--line-soft);
+}
+.panel-head p { font-size: var(--fs-label); margin-top: 2px; }
+.panel-foot { padding: 12px 20px; border-top: 1px solid var(--line-soft); }
+.block { background: var(--surface-2); border-radius: var(--radius); padding: 16px; }
+
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.page-head p { margin-top: 4px; }
+
+/* Lưu ý (BRAND.md 3.3) */
+.note {
+  background: var(--surface-2); border-left: 6px solid var(--info);
+  border-radius: var(--radius-sm); padding: 12px 16px;
+}
+.note.warn { background: var(--warn-bg); border-left-color: var(--warn); color: var(--warn); }
+.note.err  { background: var(--err-bg);  border-left-color: var(--err);  color: var(--err); }
+.note.ok   { background: var(--ok-bg);   border-left-color: var(--ok);   color: var(--ok); }
+
+/* ── KPI tiles ─────────────────────────────────────────── */
+.kpi-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius);
+  box-shadow: var(--shadow-1); padding: 16px 18px;
+  position: relative; overflow: hidden;
+}
+.kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--brand-red); }
+.kpi-icon {
+  width: 40px; height: 40px; border-radius: 10px; flex: none;
+  display: grid; place-items: center; background: var(--canvas); color: var(--brand-red);
+}
+.kpi-icon .icon { width: 20px; height: 20px; }
+.kpi-label { font-size: var(--fs-label); color: var(--text-2); font-weight: 600; }
+.kpi-value { font-size: 26px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 12px; color: var(--text-2); }
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .kpi-grid { gap: 8px; }
+  .kpi { padding: 12px; gap: 10px; }
+  .kpi-icon { display: none; }
+  .kpi-value { font-size: 22px; }
+}
+
+/* ── Badges (luôn kèm chữ) ─────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+}
+.badge .icon { width: 14px; height: 14px; }
+.badge-ok   { color: var(--ok);   background: var(--ok-bg); }
+.badge-warn { color: var(--warn); background: var(--warn-bg); }
+.badge-info { color: var(--info); background: var(--info-bg); }
+.badge-err  { color: var(--err);  background: var(--err-bg); }
+.badge-neutral { color: var(--text); background: var(--surface-2); }
+
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  background: var(--info-bg); color: var(--info); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+
+/* ── Inputs ────────────────────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+.input, select.input, textarea.input {
+  min-height: var(--tap); width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #C9CCD1; border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font: inherit;
+}
+.input:hover { border-color: #A9AEB5; }
+.input:focus { border-color: var(--info); outline: none; box-shadow: 0 0 0 3px var(--info-bg); }
+select.input:disabled { background: var(--canvas); color: var(--text-2); cursor: not-allowed; }
+.field-error { color: var(--err); font-size: var(--fs-label); }
+
+.input-icon { position: relative; }
+.input-icon > .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-2); pointer-events: none; }
+.input-icon > .input { padding-left: 40px; }
+
+/* ── Chips (bộ lọc đang áp dụng) ───────────────────────── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 0 8px 0 12px; border-radius: 999px;
+  border: 1px solid #BFD3F2; background: var(--info-bg); color: var(--info);
+  font: 600 13px/1 var(--font); cursor: pointer;
+}
+.chip .chip-key { font-weight: 400; }
+.chip .icon { width: 14px; height: 14px; }
+.chip:hover { background: #D3E2F8; }
+
+/* ── Table ─────────────────────────────────────────────── */
+.table-scroll { overflow: auto; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-body); }
+.table th {
+  position: sticky; top: 0; z-index: 1;
+  background: #F7F8F9; border-bottom: 1px solid var(--line);
+  text-align: left; font-weight: 600; font-size: 12px; color: var(--text-2);
+  text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
+  padding: 10px 16px;
+}
+.table td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.table tbody tr:nth-child(even) td { background: var(--row-alt); }
+.table tbody tr:hover td { background: var(--row-hover); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tr.clickable { cursor: pointer; }
+.cell-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.mono { font-variant-numeric: tabular-nums; }
+.truncate { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.th-sort {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 0; background: none; padding: 0; cursor: pointer;
+  font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit;
+}
+.th-sort .icon { width: 13px; height: 13px; opacity: .45; }
+.th-sort.active { color: var(--text); }
+.th-sort.active .icon { opacity: 1; }
+
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ── Hàng nhãn : giá trị ───────────────────────────────── */
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.kv:last-child { border-bottom: 0; }
+.kv > :last-child { overflow-wrap: anywhere; }
+@media (max-width: 767px) { .kv { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ── Bảng chi tiết (drawer phải trên web, toàn màn hình trên mobile) ── */
+.sheet-overlay {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(28, 31, 35, .45);
+  display: flex; justify-content: flex-end;
+}
+.sheet { width: min(540px, 100%); height: 100%; background: var(--canvas); display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0,0,0,.18); }
+.sheet-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 20px 24px; background: var(--surface); border-bottom: 1px solid var(--line-soft);
+  border-top: 4px solid var(--brand-red);
+}
+.sheet-head h2 { font-size: 20px; }
+.sheet-body { padding: 16px; overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.sheet-section { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 12px 16px; }
+.sheet-section h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin-bottom: 4px; }
+@media (max-width: 767px) {
+  .sheet { width: 100%; box-shadow: none; }
+  .sheet-head { padding: 16px; }
+  .sheet-body { padding: 12px 12px calc(24px + env(safe-area-inset-bottom)); }
+}
+
+/* ── Toast ─────────────────────────────────────────────── */
+.toast-stack {
+  position: fixed; top: 16px; right: 16px; z-index: 1000;
+  display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 32px));
+}
+.toast { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius); font-weight: 600; box-shadow: var(--shadow-2); }
+
+/* ── Trạng thái rỗng ───────────────────────────────────── */
+.empty { text-align: center; padding: 48px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty > .icon { width: 40px; height: 40px; color: var(--text-2); }
+
+/* ── Utilities ─────────────────────────────────────────── */
+.row { display: flex; align-items: center; gap: 8px; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.accent-bar { width: 32px; height: 4px; background: var(--brand-red); border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }

@@ -1,0 +1,52 @@
+/* ============================================================
+   Chức năng: Tuyến
+   ============================================================ */
+.rt-filters { display: grid; gap: 12px; padding: 16px 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.rt-layout { display: grid; gap: 20px; grid-template-columns: 380px minmax(0, 1fr); align-items: start; }
+.rt-side { display: flex; flex-direction: column; max-height: calc(100vh - 250px); min-height: 520px; }
+.rt-side > .empty { flex: 1; justify-content: center; }
+.rt-map-panel { position: sticky; top: 80px; overflow: hidden; }
+.rt-map { height: calc(100vh - 250px); min-height: 520px; background: #E9ECEF; }
+
+.rt-list { flex: 1; overflow: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.rt-card { border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); }
+.rt-card.open { border-color: #BFC5CD; box-shadow: var(--shadow-1); }
+.rt-card.is-hidden .rt-card-main { opacity: .45; }
+.rt-card-head { display: flex; align-items: center; gap: 4px; padding-right: 4px; }
+.rt-card-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 8px 8px 8px 12px; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; border-radius: 10px;
+}
+.rt-card-main:hover { background: var(--row-hover); }
+.rt-swatch { width: 36px; height: 12px; flex: none; }
+.rt-card-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rt-card-meta { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+
+.rt-stops { list-style: none; margin: 0; padding: 4px 8px 8px; border-top: 1px solid var(--line-soft); max-height: 360px; overflow: auto; }
+.rt-stop {
+  width: 100%; display: flex; gap: 10px; align-items: flex-start; padding: 8px 6px;
+  border: 0; border-radius: 8px; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left;
+}
+.rt-stop:hover { background: var(--row-hover); }
+.rt-stop-text { min-width: 0; display: flex; flex-direction: column; font-size: 13px; }
+.rt-stop-text .cell-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-seq {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff;
+  font-size: 12px; font-weight: 700; display: grid; place-items: center;
+}
+.rt-seq-missing { background: var(--surface-2); color: var(--text-2); }
+
+@media (max-width: 1023px) {
+  .rt-layout { grid-template-columns: 1fr; }
+  .rt-map-panel { position: static; order: -1; }
+  .rt-map { height: 55vh; min-height: 340px; }
+  .rt-side { max-height: none; min-height: 0; }
+}
+@media (max-width: 767px) {
+  .rt-filters { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+  .rt-layout { gap: 12px; }
+  .rt-card-main { min-height: 60px; }
+  .rt-stop { min-height: 48px; }
+}

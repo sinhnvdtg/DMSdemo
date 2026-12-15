@@ -1,0 +1,87 @@
+/* ============================================================
+   Chức năng: Nhân viên KD (cây tổ chức)
+   ============================================================ */
+.st-layout { display: grid; gap: 20px; grid-template-columns: 360px minmax(0, 1fr); align-items: start; }
+.st-side { position: sticky; top: 80px; display: flex; flex-direction: column; max-height: calc(100vh - 100px); }
+.st-search { padding: 0 16px 12px; }
+.st-tree { overflow: auto; padding: 0 8px 12px; flex: 1; }
+.st-none { padding: 12px; }
+
+.st-node { display: flex; align-items: center; gap: 2px; border-radius: 8px; }
+.st-l1 { padding-left: 0; margin-top: 4px; }
+.st-l2 { padding-left: 20px; }
+.st-l3 { padding-left: 44px; }
+.st-twisty, .st-twisty-pad { flex: none; width: 28px; height: 28px; }
+.st-twisty {
+  display: grid; place-items: center; border: 0; background: none; border-radius: 6px;
+  color: var(--text-2); cursor: pointer;
+}
+.st-twisty:hover { background: var(--row-hover); color: var(--text); }
+.st-twisty .icon { width: 16px; height: 16px; }
+.st-label {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px;
+  padding: 6px 10px; border: 0; background: none; border-radius: 8px; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+}
+.st-label:hover { background: var(--row-hover); }
+.st-label > .icon { width: 18px; height: 18px; color: var(--text-2); flex: none; }
+.st-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
+.st-l1 .st-name, .st-l0 .st-name { font-weight: 700; }
+.st-l2 .st-name { font-weight: 600; }
+.st-name .cell-sub { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-count {
+  flex: none; font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--surface-2);
+  border-radius: 999px; padding: 2px 8px; font-variant-numeric: tabular-nums;
+}
+.st-node.is-selected .st-label { background: var(--info-bg); }
+.st-node.is-selected .st-label > .icon, .st-node.is-selected .st-name { color: var(--info); }
+.st-label:focus-visible, .st-twisty:focus-visible { outline: 3px solid var(--info); outline-offset: -2px; }
+
+.st-detail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.st-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; color: var(--text-2); }
+.st-crumbs .icon { width: 14px; height: 14px; }
+.st-crumbs [aria-current] { color: var(--text); font-weight: 600; }
+.st-crumb, .st-link {
+  border: 0; background: none; padding: 2px 4px; margin: -2px -4px; border-radius: 4px;
+  font: inherit; color: var(--info); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.st-crumb:hover, .st-link:hover { background: var(--info-bg); }
+.st-title { display: flex; align-items: center; gap: 14px; }
+.st-title h2 { font-size: 22px; margin: 0; }
+.st-avatar {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; flex: none;
+  background: var(--nav-bg); color: #fff; font-weight: 700;
+}
+.st-avatar .icon { width: 22px; height: 22px; }
+.st-detail > .note { display: flex; gap: 10px; align-items: flex-start; }
+.st-detail > .note > .icon { flex: none; margin-top: 2px; }
+
+.st-cust-head { flex-wrap: wrap; gap: 12px; }
+.st-cust-search { width: 300px; }
+.st-addr { min-width: 260px; max-width: 420px; color: var(--text-2); font-size: 13px; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.st-mobile { display: none; }
+.st-cards { list-style: none; margin: 0; padding: 0 12px 12px; }
+.st-card {
+  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px;
+  padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; margin-top: 8px;
+  background: var(--surface); font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .st-layout { grid-template-columns: minmax(0, 1fr); }
+  .st-side { position: static; max-height: 60vh; }
+}
+@media (max-width: 767px) {
+  .st-layout { gap: 12px; }
+  .st-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .st-desktop { display: none; }
+  .st-mobile { display: block; }
+  .st-cust-search { width: 100%; }
+  .st-label { min-height: 48px; }
+  .st-twisty { width: 36px; height: 48px; }
+  .st-l2 { padding-left: 12px; }
+  .st-l3 { padding-left: 28px; }
+}
+.st-detail .pager { padding: 12px 20px; border-top: 1px solid var(--line-soft); }
